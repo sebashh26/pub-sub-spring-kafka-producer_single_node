@@ -1,0 +1,22 @@
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_HOST:localhost:9092}
+    producer:
+      security:
+        protocol: PLAINTEXT
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        "[enable.idempotence]": true
+
+app:
+  topic:
+    sample: ${TOPIC:pub_sub}
+
+logging:
+  level:
+    root: INFO
+    "[org.springframework.web]": DEBUG
+    "[org.springframework.kafka]": INFO
+    "[com.example]": DEBUG

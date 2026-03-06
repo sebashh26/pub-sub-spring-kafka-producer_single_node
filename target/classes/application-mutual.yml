@@ -1,0 +1,31 @@
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_HOST:localhost:9094}
+    properties:
+      "[ssl.endpoint.identification.algorithm]": " "
+    producer:
+      security:
+        protocol: SSL
+      ssl:
+        key-store-location: classpath:tls/kafka.producer.keystore.jks
+        key-store-password: confluent
+        trust-store-location: classpath:tls/kafka.producer.truststore.jks
+        trust-store-password: confluent
+      acks: all
+      transaction-id-prefix: "tx-${random.uuid}"
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        "[enable.idempotence]": true
+        "[transactional.id]": tx-id-${random.uuid}
+
+app:
+  topic:
+    sample: ${TOPIC:pub_sub_mutual}
+
+logging:
+  level:
+    root: INFO
+    "[org.springframework.web]": DEBUG
+    "[org.springframework.kafka]": INFO
+    "[com.example]": DEBUG
